@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#faf6ec">
+  <meta name="robots" content="noindex">
+  <title>Galeria</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Karla:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="pagina">
+    <header class="topo">
+      <h1 id="nomes"></h1>
+      <p id="recado" role="status"></p>
+      <button class="link" id="recarregar" type="button" hidden>Tentar de novo</button>
+    </header>
+
+    <form class="campo filtro" id="filtro" role="search" hidden>
+      <label for="busca">Buscar pelo nome de quem enviou</label>
+      <input id="busca" type="search" maxlength="40" autocomplete="off" enterkeyhint="search">
+    </form>
+
+    <p class="aviso" id="aviso" role="status"></p>
+    <div class="grade" id="grade"></div>
+    <button class="botao secundario mais" id="mais" type="button" hidden>Mostrar mais</button>
+  </main>
+
+  <dialog class="visor" id="visor" aria-labelledby="visor-desafio">
+    <div class="visor-topo">
+      <button class="voltar" id="fechar" type="button"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Fechar</button>
+      <span class="setas">
+        <button id="anterior" type="button" aria-label="Anterior"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button id="proxima" type="button" aria-label="Próxima"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </span>
+    </div>
+    <div class="palco" id="palco"></div>
+    <h2 id="visor-desafio"></h2>
+    <p id="visor-nome"></p>
+    <p class="aviso" id="visor-aviso" role="status"></p>
+  </dialog>
+
+  <script src="comum.js"></script>
+  <script src="grade.js"></script>
+  <script src="galeria.js"></script>
+</body>
+</html>

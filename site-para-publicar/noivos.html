@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#faf6ec">
+  <meta name="robots" content="noindex">
+  <title>Portal dos noivos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Karla:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Entrada -->
+  <main class="tela" id="tela-login" hidden>
+    <header class="abertura">
+      <h1 class="nomes"></h1>
+      <p>Portal dos noivos</p>
+    </header>
+    <form id="form-login">
+      <div class="campo">
+        <label for="email">E-mail</label>
+        <input id="email" type="email" autocomplete="username" required>
+      </div>
+      <div class="campo">
+        <label for="senha">Senha</label>
+        <input id="senha" type="password" autocomplete="current-password" required>
+      </div>
+      <button class="botao principal" id="entrar" type="submit">Entrar</button>
+      <p class="aviso" id="aviso-login" role="status"></p>
+    </form>
+  </main>
+
+  <!-- Portal -->
+  <main class="pagina" id="tela-portal" hidden>
+    <header class="topo">
+      <h1 class="nomes"></h1>
+      <p id="recado" role="status"></p>
+      <div class="links">
+        <button class="link" id="atualizar" type="button">Atualizar</button>
+        <button class="link" id="baixar-tudo" type="button">Baixar tudo</button>
+        <button class="link" id="sair" type="button">Sair</button>
+      </div>
+      <p class="aviso" id="aviso-baixar" role="status"></p>
+    </header>
+
+    <section class="painel">
+      <p><strong id="estado-galeria"></strong><br><span id="explica-galeria"></span></p>
+      <div class="painel-botoes">
+        <button class="botao principal" id="liberar" type="button"></button>
+        <button class="botao secundario" id="copiar" type="button">Copiar link</button>
+      </div>
+      <p class="aviso" id="aviso-galeria" role="status"></p>
+    </section>
+
+    <div class="grade" id="grade"></div>
+    <p class="aviso" id="aviso" role="status"></p>
+    <button class="botao secundario mais" id="mais" type="button" hidden>Mostrar mais</button>
+  </main>
+
+  <dialog class="visor" id="visor" aria-labelledby="visor-desafio">
+    <div class="visor-topo">
+      <button class="voltar" id="fechar" type="button"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Fechar</button>
+      <span class="setas">
+        <button id="anterior" type="button" aria-label="Anterior"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button id="proxima" type="button" aria-label="Próxima"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </span>
+    </div>
+    <div class="palco" id="palco"></div>
+    <h2 id="visor-desafio"></h2>
+    <p id="visor-nome"></p>
+    <p class="visor-quem" id="visor-quem"></p>
+    <div class="visor-acoes">
+      <button class="botao secundario" id="baixar" type="button">Baixar</button>
+      <button class="botao secundario" id="ocultar" type="button"></button>
+      <button class="botao secundario" id="apagar" type="button">Apagar</button>
+    </div>
+    <p class="aviso" id="visor-aviso" role="status"></p>
+  </dialog>
+
+  <script src="comum.js"></script>
+  <script src="grade.js"></script>
+  <script src="noivos.js"></script>
+</body>
+</html>
