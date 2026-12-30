@@ -1,7 +1,7 @@
 // Portal dos noivos: login, liberação da galeria, link, download, ocultar e apagar.
 
 document.title = `Portal: ${NOIVOS.join(" e ")}`;
-document.querySelectorAll(".nomes").forEach((n) => { n.textContent = NOIVOS.join(" e "); });
+document.querySelectorAll(".nomes").forEach((n) => { n.textContent = NOIVOS.join(" & "); });
 
 // ---------- Login ----------
 const CHAVE_SESSAO = "sessao-noivos";

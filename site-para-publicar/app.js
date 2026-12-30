@@ -401,8 +401,7 @@ $("ir-inicio").addEventListener("click", () => {
 });
 
 // ---------- Início ----------
-$("nomes").textContent = NOIVOS.join(" e ");
-$("iniciais").textContent = NOIVOS.map((n) => n.trim()[0]).join("&");
+$("nomes").textContent = NOIVOS.join(" & ");
 document.title = `Desafio das fotos: ${NOIVOS.join(" e ")}`;
 
 if (location.hash) {

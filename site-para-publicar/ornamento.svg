@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 20"><g id="orn" fill="none" stroke="#B98A45" stroke-width="1" stroke-linecap="round">
+    <path d="M2 10h58M140 10h58"/>
+    <g id="orn-half"><path d="M62 10q8-1 16-6" /><ellipse cx="70" cy="6.2" rx="4.6" ry="1.9" transform="rotate(-28 70 6.2)" fill="#9AA67E" stroke="none"/><ellipse cx="78" cy="3.6" rx="4.2" ry="1.7" transform="rotate(-40 78 3.6)" fill="#9AA67E" stroke="none"/><ellipse cx="72" cy="12.6" rx="4.2" ry="1.7" transform="rotate(24 72 12.6)" fill="#B7BE98" stroke="none"/></g>
+    <use href="#orn-half" transform="translate(200 0) scale(-1 1)"/>
+    <path d="M100 16.2C91 10.4 90 6 94 4.2c2.7-1.2 4.9.4 6 2.1 1.1-1.7 3.3-3.3 6-2.1 4 1.8 3 6.2-6 12z" fill="#A8742A" stroke="none"/>
+  </g>
+</svg>

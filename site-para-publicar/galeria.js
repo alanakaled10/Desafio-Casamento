@@ -2,7 +2,7 @@
 // Quem garante isso são as regras do Supabase, não esta página.
 
 document.title = `Galeria: ${NOIVOS.join(" e ")}`;
-$("nomes").textContent = NOIVOS.join(" e ");
+$("nomes").textContent = NOIVOS.join(" & ");
 
 // ---------- Busca por nome ----------
 const ESPERA = 300; // milissegundos sem digitar antes de buscar
@@ -25,7 +25,6 @@ async function carregarPessoas() {
     if (dados.length < POR_PEDIDO) break;
   }
   pessoas = novas;
-  $("filtro").hidden = pessoas.size === 0;
 }
 
 // Procura no começo de cada palavra: "ana" acha "Ana Lima" e "Maria Ana", mas não "Mariana".
@@ -110,6 +109,7 @@ async function iniciar() {
       $("recado").textContent = "A galeria ainda está fechada. Volte quando os noivos liberarem as fotos.";
       return;
     }
+    $("filtro").hidden = false;
     const [total] = await Promise.all([recomecar(), carregarPessoas()]);
     $("recado").textContent = total ? "As fotos da nossa festa, feitas por vocês." : "Ainda não há fotos por aqui.";
   } catch {
