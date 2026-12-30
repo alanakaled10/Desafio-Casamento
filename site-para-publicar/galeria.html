@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#faf6ec">
+  <meta name="theme-color" content="#f7f2ea">
   <meta name="robots" content="noindex">
   <title>Galeria</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,11 +18,12 @@
       <h1 id="nomes"></h1>
       <p id="recado" role="status"></p>
       <button class="link" id="recarregar" type="button" hidden>Tentar de novo</button>
+      <a class="link" href="./">Sortear um desafio</a>
     </header>
 
     <form class="campo filtro" id="filtro" role="search" hidden>
-      <label for="busca">Buscar pelo nome de quem enviou</label>
-      <input id="busca" type="search" maxlength="40" autocomplete="off" enterkeyhint="search">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M10.500 4a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13zM15.300 15.300L20 20" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"/></svg>
+      <input id="busca" type="search" placeholder="Buscar por nome" aria-label="Buscar pelo nome de quem enviou" maxlength="40" autocomplete="off" enterkeyhint="search">
     </form>
 
     <p class="aviso" id="aviso" role="status"></p>
@@ -41,6 +42,12 @@
     <div class="palco" id="palco"></div>
     <h2 id="visor-desafio"></h2>
     <p id="visor-nome"></p>
+    <div class="visor-acoes">
+      <button class="botao principal" id="baixar" type="button">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 4v11M7 10.500l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.250" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span id="texto-baixar"></span>
+      </button>
+    </div>
     <p class="aviso" id="visor-aviso" role="status"></p>
   </dialog>
 

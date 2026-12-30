@@ -115,9 +115,6 @@ const FOCO = { inicio: "nomes", desafio: "saudacao", previa: "titulo-previa", ob
 
 function mostrarTela(nome) {
   for (const tela of Object.keys(FOCO)) $(`tela-${tela}`).hidden = tela !== nome;
-  const dourada = nome === "desafio" || nome === "previa";
-  document.body.classList.toggle("no-desafio", dourada);
-  document.querySelector('meta[name="theme-color"]').content = dourada ? "#c9a24a" : "#faf6ec";
   if (nome !== "previa") $("palco").querySelector("video")?.pause();
   window.scrollTo(0, 0);
   $(FOCO[nome]).focus({ preventScroll: true });
@@ -375,7 +372,7 @@ $("form-previa").addEventListener("submit", async (evento) => {
     $("titulo-obrigado").textContent = nome ? `Obrigado, ${nome}!` : "Obrigado!";
     const oQue = ehVideo ? "Seu vídeo chegou" : "Sua foto chegou";
     $("texto-obrigado").textContent = publica
-      ? `${oQue}. A galeria abre quando os noivos liberarem.`
+      ? `${oQue} e vai aparecer na galeria.`
       : `${oQue}. Só os noivos vão ver.`;
     aviso.textContent = "";
     descartarMidia();
@@ -396,6 +393,11 @@ $("outro-desafio").addEventListener("click", () => {
   sortear();
   history.replaceState(null, "", "#desafio");
   mostrarTela("desafio");
+});
+
+$("ir-inicio").addEventListener("click", () => {
+  history.replaceState(null, "", location.pathname + location.search);
+  mostrarTela("inicio");
 });
 
 // ---------- Início ----------

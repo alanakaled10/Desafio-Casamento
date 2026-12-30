@@ -81,6 +81,26 @@ $("filtro").addEventListener("submit", (evento) => {
   $("busca").blur(); // fecha o teclado do celular
 });
 
+// ---------- Baixar ----------
+aoAbrirNoVisor = (envio) => {
+  $("texto-baixar").textContent = envio.tipo === "video" ? "Baixar vídeo" : "Baixar foto";
+};
+
+$("baixar").addEventListener("click", async () => {
+  const envio = envios[indiceAberto];
+  // A pessoa pode passar para outra foto enquanto esta baixa.
+  const avisar = (texto) => { if (visor.open && envios[indiceAberto] === envio) $("visor-aviso").textContent = texto; };
+  $("baixar").disabled = true;
+  avisar("Baixando…");
+  try {
+    salvar(await buscarArquivo(envio), nomeDoArquivo(envio));
+    avisar("");
+  } catch {
+    avisar("Não deu para baixar. Tente de novo.");
+  }
+  $("baixar").disabled = false;
+});
+
 // ---------- Início ----------
 async function iniciar() {
   $("recarregar").hidden = true;

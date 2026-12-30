@@ -110,6 +110,31 @@ $("mais").addEventListener("click", async () => {
   $("mais").disabled = false;
 });
 
+// ---------- Baixar um arquivo ----------
+async function buscarArquivo(envio) {
+  const link = (await assinar([envio.caminho_foto])).get(envio.caminho_foto);
+  if (!link) throw new Error("arquivo não encontrado");
+  const resposta = await fetch(link);
+  if (!resposta.ok) throw new Error(`download ${resposta.status}`);
+  return resposta.blob();
+}
+
+function nomeDoArquivo(envio) {
+  const d = new Date(envio.criado_em);
+  const dois = (n) => String(n).padStart(2, "0");
+  const quando = `${d.getFullYear()}-${dois(d.getMonth() + 1)}-${dois(d.getDate())} ${dois(d.getHours())}h${dois(d.getMinutes())}m${dois(d.getSeconds())}`;
+  const limpo = [quando, envio.nome, envio.desafio].filter(Boolean).join(" - ").replace(/[\\/:*?"<>|\u0000-\u001f]/g, "").slice(0, 120).trim();
+  return `${limpo} (${envio.id.slice(0, 4)}).${envio.caminho_foto.split(".").pop()}`;
+}
+
+function salvar(blob, nome) {
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = nome;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 60_000);
+}
+
 // ---------- Visor ----------
 const visor = $("visor");
 
